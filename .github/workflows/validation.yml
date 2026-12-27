@@ -1,0 +1,49 @@
+name: Validation Laravel
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  mysql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+          MYSQL_DATABASE: espace_parent_ci_test
+          MYSQL_USER: test_ci
+          MYSQL_PASSWORD: test_ephemere
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      APP_ENV: testing
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: test_ci
+      DB_PASSWORD: test_ephemere
+      DB_DATABASE: espace_parent_ci_test
+      DB_CONNECTION: mysql
+      ESPACE_PARENT_MYSQL_CI: '1'
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, pdo_sqlite, mbstring, intl, dom, xml
+          coverage: none
+          tools: composer:v2
+      - run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate --force
+          node --check public/js/espace-parent.js
+          php artisan route:list --path=api --json > /tmp/routes.json
+          php scripts/check_api_routes.php /tmp/routes.json
+          php artisan view:cache
+          find storage/framework/views -name '*.php' -exec php -l {} +
+          vendor/bin/phpunit --configuration phpunit.mysql.xml
