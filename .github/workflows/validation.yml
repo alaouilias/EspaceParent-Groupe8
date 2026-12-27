@@ -37,13 +37,37 @@ jobs:
           extensions: pdo_mysql, pdo_sqlite, mbstring, intl, dom, xml
           coverage: none
           tools: composer:v2
-      - run: |
+
+      - name: Installer Laravel
+        run: |
           cp .env.example .env
+          composer validate --no-check-publish
           composer install --no-interaction --prefer-dist
           php artisan key:generate --force
-          node --check public/js/espace-parent.js
+
+      - name: Vérifier les routes, les vues et le JavaScript
+        run: |
+          node --check 04-Frontend/public/js/espace-parent.js
           php artisan route:list --path=api --json > /tmp/routes.json
-          php scripts/check_api_routes.php /tmp/routes.json
+          php 03-Tests-Integration/scripts/check_api_routes.php /tmp/routes.json
           php artisan view:cache
-          find storage/framework/views -name '*.php' -exec php -l {} +
-          vendor/bin/phpunit --configuration phpunit.mysql.xml
+          find 01-Architecture-Database/storage/framework/views -name '*.php' -exec php -l {} +
+          php artisan view:clear
+
+      - name: Tester le portail et ses ressources publiques
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8090 --tries=1 --no-reload &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:8090
+          curl --fail --silent --show-error --retry 5 --retry-connrefused "$url/login" -o /tmp/login.html
+          grep -q 'name="password"' /tmp/login.html
+          for asset in css/espace-parent.css js/espace-parent.js; do
+            curl --fail --silent --show-error "$url/$asset" | cmp - "04-Frontend/public/$asset"
+          done
+
+      - name: PHPUnit sur SQLite
+        run: vendor/bin/phpunit --configuration phpunit.xml
+
+      - name: PHPUnit sur MySQL
+        run: vendor/bin/phpunit --configuration phpunit.mysql.xml

@@ -24,7 +24,7 @@ Les tests ordinaires utilisent SQLite :memory:, pas la base application. Pour g�
 mkdir -p build/ci
 vendor/bin/phpunit --configuration phpunit.xml --log-junit build/ci/junit-sqlite.xml
 php artisan route:list --path=api --json > build/ci/routes-api.json
-php scripts/check_api_routes.php build/ci/routes-api.json
+php 03-Tests-Integration/scripts/check_api_routes.php build/ci/routes-api.json
 ```
 
 Sous Windows, utiliser `php vendor/bin/phpunit` si nécessaire et créer le dossier build/ci avant de lancer les commandes.
@@ -55,7 +55,7 @@ La configuration impose le nom exact espace_parent_ci_test. Si la garde de sécu
 ## 2. Recette API dans Postman
 
 1. Préparer la base locale de démonstration du README avec ApiDemoSeeder ; démarrer php artisan serve.
-2. Importer Postman/Validation_Groupe8.postman_collection.json.
+2. Importer 03-Tests-Integration/Postman/Validation_Groupe8.postman_collection.json.
 3. Vérifier base_url = http://127.0.0.1:8000. Les deux comptes sont uniquement fictifs.
 4. Lancer toute la collection dans le Runner, dans l'ordre et une fois à la fois. Les réponses mémorisent les IDs dynamiquement ; les jetons sont révoqués à la déconnexion et les variables nettoyées.
 5. Contrôler les codes 200, 201, 204, 401, 403, 404 et 422. Les tests vérifient notamment identité, périmètre des données et moyenne. Exporter le résultat ou prendre une capture sans jeton.
@@ -66,13 +66,13 @@ La collection contient des écritures de messages fictifs. Ne jamais l'exécuter
 Optionnel avec Newman installé : lancer depuis la racine, serveur Laravel local démarré :
 
 ```bash
-newman run Postman/Validation_Groupe8.postman_collection.json
+newman run 03-Tests-Integration/Postman/Validation_Groupe8.postman_collection.json
 ```
 
 ## 3. GitHub et Jenkins (configuration réelle à effectuer)
 
 ### GitHub
-Si le dépôt n'existe pas encore, le chef du projet l'initialise et publie la version commune. Si un dépôt existe, intégrer ce ZIP via une branche, sans écraser son historique. Exclure .env, vendor, node_modules, logs, bases locales et rapports générés. Ajouter les quatre membres comme collaborateurs avec les droits nécessaires.
+Exécuter les commandes depuis la racine du dépôt. Sur GitHub, ouvrir Actions puis Validation Laravel pour consulter les résultats de la branche ou de la demande de fusion. Exclure .env, vendor, node_modules, logs, bases locales et rapports générés. Ajouter les quatre membres comme collaborateurs avec les droits nécessaires.
 
 ### Jenkins
 Prérequis sur l'agent Linux : PHP >=8.4.1, Composer, Git, Node, pdo_sqlite, pdo_mysql, extensions PHP requises, et accès à MySQL. Plugins : Pipeline, Git, Credentials Binding, JUnit, Timestamper. Un seul job à la fois doit utiliser la base MySQL dédiée. Lors d'un changement d'agent, vérifier les versions et les extensions disponibles. Le pipeline utilise des commandes sh ; sur Windows prévoir un agent Linux/WSL configuré.
@@ -93,7 +93,7 @@ Aucun déploiement automatique n'est réalisé : la consigne demande l'intégrat
 - Tous les tests PHP réussissent sur SQLite ET MySQL.
 - Les 24 requêtes Postman réussissent sur la base seedée.
 - Tests navigateur (connexion, parent A/B, tableau de bord, consultation, messagerie, déconnexion), validation responsive ordinateur/téléphone, contrôles CSRF en conditions normales.
-- Une exécution Jenkins réussie sur la révision finale ; preuves renseignées dans docs/RECETTE_FINALE.md.
+- Une exécution Jenkins réussie sur la révision finale ; preuves renseignées dans 03-Tests-Integration/docs/RECETTE_FINALE.md.
 - Dépôt final partagé avec MOUADOUD90. Aucun secret ni donnée réelle publiée.
 
 Les tests Laravel désactivent normalement la protection CSRF pendant les requêtes de test : les tests PHPUnit ne prouvent donc pas à eux seuls le bon fonctionnement du CSRF en navigateur réel. Vérifier le formulaire, la présence des jetons et le refus d'une soumission non protégée dans un environnement local normal.

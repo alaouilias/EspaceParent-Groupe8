@@ -61,13 +61,13 @@ pipeline {
             steps {
                 sh '''
                     set -eu
-                    find app bootstrap config database routes tests scripts -type f -name "*.php" -print0 | xargs -0 -n 1 php -l
-                    find public/js resources/js -type f -name "*.js" -print0 | xargs -0 -r -n 1 node --check
+                    find 02-Backend-API/app 01-Architecture-Database/bootstrap 01-Architecture-Database/config 01-Architecture-Database/database 02-Backend-API/routes 03-Tests-Integration/tests 03-Tests-Integration/scripts -type f -name "*.php" -print0 | xargs -0 -n 1 php -l
+                    find 04-Frontend/public/js 04-Frontend/resources/js -type f -name "*.js" -print0 | xargs -0 -r -n 1 node --check
                     php artisan view:cache
-                    find storage/framework/views -type f -name "*.php" -print0 | xargs -0 -r -n 1 php -l
+                    find 01-Architecture-Database/storage/framework/views -type f -name "*.php" -print0 | xargs -0 -r -n 1 php -l
                     php artisan view:clear
                     php artisan route:list --path=api --json > build/ci/routes-api.json
-                    php scripts/check_api_routes.php build/ci/routes-api.json
+                    php 03-Tests-Integration/scripts/check_api_routes.php build/ci/routes-api.json
                 '''
             }
         }
