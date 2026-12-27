@@ -1,0 +1,192 @@
+
+        body {
+            background: #f3f5f9;
+            font-family: Arial, sans-serif;
+            color: #495057;
+        }
+
+        .navbar {
+            background: #17365d;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+            font-size: 21px;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+
+        .dashboard-title {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .welcome-message {
+            color: #6c757d;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .dashboard-card h5 {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .profile-card {
+            padding: 28px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            min-width: 75px;
+            border-radius: 50%;
+            background: #e8eef7;
+            color: #17365d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .profile-name {
+            color: #17365d;
+            font-weight: bold;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-subtitle {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .profile-detail {
+            background: #f7f9fc;
+            border-radius: 10px;
+            padding: 15px;
+            height: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-detail i {
+            color: #17365d;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .profile-label {
+            color: #6c757d;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .profile-value {
+            color: #17365d;
+            font-weight: bold;
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .section-icon {
+            font-size: 28px;
+            color: #17365d;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .dashboard-card .btn {
+            border-radius: 8px;
+        }
+
+        .table-responsive {
+            margin-top: 15px;
+        }
+
+        #resultat {
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            color: #8993a0;
+            text-align: center;
+            padding: 25px 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 576px) {
+            .container.py-5 {
+                padding-top: 25px !important;
+                padding-bottom: 25px !important;
+            }
+
+            .dashboard-title {
+                font-size: 23px;
+            }
+
+            .dashboard-card {
+                padding: 18px;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-icon {
+                width: 60px;
+                height: 60px;
+                min-width: 60px;
+                font-size: 28px;
+            }
+
+            .profile-name {
+                font-size: 19px;
+            }
+
+            .dashboard-card .btn {
+                width: 100%;
+            }
+        }
+    
+    .login-page { min-height:100vh; display:grid; place-items:center; padding:1rem; }
+    .login-card { width:100%; max-width:420px; padding:2rem; background:white; border-radius:15px; box-shadow:0 5px 25px #00000014; }
+    .login-card h1 { color:#17365d; font-weight:bold; }
+    .btn-primary { background:#17365d; border-color:#17365d; }
+    .btn-primary:hover { background:#102744; border-color:#102744; }
+
+    .navbar .nav-link { color:#dbe4f0; padding:.35rem .6rem; border-radius:6px; }
+    .navbar .nav-link:hover, .navbar .nav-link.actif { background:#ffffff26; color:#fff; }
+    .texte { white-space:pre-line; overflow-wrap:anywhere; }
+    .dashboard-card:hover { transform:none; }
+
+[hidden] { display: none !important; }
+.navbar-brand:hover, .navbar-brand:focus { color: white; }
+main > .dashboard-card { height:auto; }
