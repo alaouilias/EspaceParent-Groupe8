@@ -14,20 +14,30 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
-/public/fonts-manifest.dev.json
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
+/04-Frontend/node_modules/
+/04-Frontend/.env*
+/04-Frontend/public/build
+/04-Frontend/public/fonts-manifest.dev.json
+/04-Frontend/public/hot
+/04-Frontend/public/storage
+/01-Architecture-Database/storage/*.key
+/01-Architecture-Database/storage/pail
 /vendor
 _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
 
-/database/*.sqlite
-/database/*.sqlite-*
+/01-Architecture-Database/database/*.sqlite
+/01-Architecture-Database/database/*.sqlite-*
 /.phpunit.result.cache
 
 /build/ci/
+
+# Fichiers locaux laissés par les anciennes installations
+/storage/
+/bootstrap/cache/
+/database/*.sqlite*
+/public/build/
+/public/hot
+/public/storage
